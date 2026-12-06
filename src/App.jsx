@@ -83,18 +83,20 @@ const App = () => {
           <p className="text-base sm:text-xl text-slate-600 font-medium px-4">Out of something? We've got you covered.</p>
         </div>
 
-        <div className="mb-6 sm:mb-10 max-w-2xl mx-auto px-4 sm:px-0">
-          <div className="relative group">
-            <Search className="absolute left-4 sm:left-5 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5 group-focus-within:text-emerald-500 transition-colors" />
-            <input
-              type="text"
-              placeholder="What are you missing?"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 sm:pl-14 pr-4 sm:pr-6 py-3 sm:py-4 bg-white border-2 border-slate-200 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 focus:outline-none text-base sm:text-lg transition-all shadow-sm hover:shadow-md"
-            />
+        {!selectedIngredient && (
+          <div className="mb-6 sm:mb-10 max-w-2xl mx-auto px-4 sm:px-0">
+            <div className="relative group">
+              <Search className="absolute left-4 sm:left-5 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5 group-focus-within:text-emerald-500 transition-colors" />
+              <input
+                type="text"
+                placeholder="What are you missing?"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-12 sm:pl-14 pr-4 sm:pr-6 py-3 sm:py-4 bg-white border-2 border-slate-200 rounded-2xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 focus:outline-none text-base sm:text-lg transition-all shadow-sm hover:shadow-md"
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         {!selectedIngredient && (
           <div className="bg-white rounded-3xl shadow-xl border border-slate-200 p-4 sm:p-8">
