@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, ArrowRight, Sparkles } from 'lucide-react';
+import { Search, ArrowRight, Sparkles, ChevronLeft } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
 
 const App = () => {
@@ -59,6 +59,16 @@ const App = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
       <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        {selectedIngredient && (
+          <button
+            onClick={() => setSelectedIngredient(null)}
+            className="inline-flex items-center gap-1 min-h-[44px] pr-2 text-emerald-700 hover:text-emerald-800 font-semibold text-sm sm:text-base"
+          >
+            <ChevronLeft className="w-5 h-5" />
+            All ingredients
+          </button>
+        )}
+
         <div className="text-center mb-8 sm:mb-12 pt-4 sm:pt-8">
           <div className="inline-flex items-center justify-center gap-2 sm:gap-4 mb-3 sm:mb-4">
             <div className="flex items-center gap-2 sm:gap-3">
@@ -121,23 +131,8 @@ const App = () => {
         {selectedIngredient && (
           <div className="space-y-6">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-200 p-4 sm:p-8">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-                <div className="flex items-center gap-3 sm:gap-4">
-                  <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-2 sm:p-3 rounded-2xl flex-shrink-0">
-                    <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </div>
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-slate-800">Instead of {selectedIngredient.name}</h2>
-                    <p className="text-slate-500 capitalize font-medium mt-1 text-sm sm:text-base">{selectedIngredient.category}</p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setSelectedIngredient(null)}
-                  className="px-4 sm:px-5 py-2 sm:py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold transition-all text-sm sm:text-base w-full sm:w-auto"
-                >
-                  ← Back
-                </button>
-              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-800">Instead of {selectedIngredient.name.toLowerCase()}</h2>
+              <p className="text-slate-500 capitalize font-medium mt-1 text-sm sm:text-base">{selectedIngredient.category}</p>
             </div>
 
             <div className="space-y-5">
