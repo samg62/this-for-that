@@ -2,11 +2,41 @@ import React, { useState, useEffect } from 'react';
 import { Search, ArrowRight, Sparkles, ChevronLeft } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
 
+// The open ingredient lives in the URL (?item=baking-powder) so links can be
+// shared and the browser's back gesture (iPhone swipe-back) returns to the list.
+const getItemFromUrl = () => new URLSearchParams(window.location.search).get('item');
+
 const App = () => {
-  const [selectedIngredient, setSelectedIngredient] = useState(null);
+  const [selectedId, setSelectedId] = useState(getItemFromUrl);
   const [searchTerm, setSearchTerm] = useState('');
   const [ingredientsData, setIngredientsData] = useState({ ingredients: [] });
   const [loading, setLoading] = useState(true);
+
+  const selectedIngredient =
+    ingredientsData.ingredients.find(ing => ing.id === selectedId) || null;
+
+  // Back/forward (including swipe-back) changes the URL; follow it.
+  useEffect(() => {
+    const onPopState = () => setSelectedId(getItemFromUrl());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const openIngredient = (ingredient) => {
+    window.history.pushState({ item: ingredient.id }, '', `${window.location.pathname}?item=${encodeURIComponent(ingredient.id)}`);
+    setSelectedId(ingredient.id);
+  };
+
+  const showAllIngredients = () => {
+    if (window.history.state?.item) {
+      // We opened this page from the list, so step back to that history entry.
+      window.history.back();
+    } else {
+      // Arrived straight from a shared link: there's no list entry behind us.
+      window.history.replaceState(null, '', window.location.pathname);
+      setSelectedId(null);
+    }
+  };
 
   // Load ingredients from JSON file
   useEffect(() => {
@@ -61,7 +91,7 @@ const App = () => {
       <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
         {selectedIngredient && (
           <button
-            onClick={() => setSelectedIngredient(null)}
+            onClick={showAllIngredients}
             className="inline-flex items-center gap-1 min-h-[44px] pr-2 text-emerald-700 hover:text-emerald-800 font-semibold text-sm sm:text-base"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -118,7 +148,7 @@ const App = () => {
                 {filteredIngredients.map((ingredient) => (
                   <button
                     key={ingredient.id}
-                    onClick={() => setSelectedIngredient(ingredient)}
+                    onClick={() => openIngredient(ingredient)}
                     className="group p-5 bg-gradient-to-br from-slate-50 to-white hover:from-emerald-50 hover:to-teal-50 rounded-2xl border-2 border-slate-200 hover:border-emerald-300 transition-all duration-200 text-left shadow-sm hover:shadow-lg transform hover:-translate-y-1"
                   >
                     <div className="font-bold text-slate-800 mb-1 group-hover:text-emerald-700 transition-colors">{ingredient.name}</div>

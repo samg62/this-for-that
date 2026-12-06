@@ -29,6 +29,7 @@ Never push straight to `main`.
 
 - On an ingredient's page, the only way back is the "‹ All ingredients" link at the top left (44px tap target). There's no Back button and no arrow badge on the header card, because two arrows were confusing. (PR #1)
 - The search bar only shows on the ingredient list and is hidden on an ingredient's page. The search text is kept when going back. (PR #2)
+- The open ingredient is in the URL (`?item=baking-powder`), so iPhone swipe-back returns to the list and ingredient links can be shared. "‹ All ingredients" steps back in history when there's a list entry behind it.
 - Headings use sentence case, like "Instead of baking powder".
 
 ## Ideas not done yet
@@ -36,4 +37,3 @@ Never push straight to `main`.
 - Show ratios as kitchen fractions (¼ tsp) instead of decimals (0.25 tsp) in `ingredients.json`.
 - Note that baking soda + cream of tartar reacts right away (unlike store-bought double-acting baking powder), for example "bake right away".
 - Add bottom padding with `env(safe-area-inset-bottom)` so Safari's toolbar doesn't cover the last card.
-- Change the URL when an ingredient opens (like `?item=baking-powder`) so iPhone swipe-back works.
