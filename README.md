@@ -1,1 +1,1 @@
-this for that allows user to find substitutes for ingredients
+this for that allows users to find substitutes for ingredients
